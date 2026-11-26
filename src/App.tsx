@@ -35,30 +35,38 @@ function App() {
 
   return (
     <>
-      {/* BARRA DE NAVEGAÇÃO */}
+      {/* CABEÇALHO */}
+      <header className="">
+        API de Exibição de Filmes do Ghibli
+      </header>
 
-      {hasError ? (
-        //mensagem de erro
-        <p>Erro ao carregar os filmes</p>
-      ) : hasLoaded ? (
-        //PÁGINA CARREGADA COM SUCESSO
-        filmList.map((film)=>(
-          <div>
-            <img src={film.movie_banner} alt={film.title} />
-            <h1>{film.title}</h1>
-            <p>{film.release_date}</p>
-            <p>{film.rt_score}</p>
-            <a href="">
-              <p>Ver mais...</p>
-            </a>
-          </div>
-        ))
-      ) : (
-        //mensagem de carregamento
-        <p>Carregando...</p>
-      )}
+      <main>
+        {hasError ? (
+          //mensagem de erro
+          <h2>Erro ao carregar os filmes</h2>
+        ) : hasLoaded ? (
+          //PÁGINA CARREGADA COM SUCESSO
+          filmList.map((film) => (
+            <article key={film.id}>
+              <img src={film.movie_banner} alt={film.title} />
+              <h2>{film.title}</h2>
+              <p>{film.release_date}</p>
+              <p>{film.rt_score}</p>
+              <a href="">
+                <p>Ver mais...</p>
+              </a>
+            </article>
+          ))
+        ) : (
+          //mensagem de carregamento
+          <h2>Carregando...</h2>
+        )}
+      </main>
 
       {/* RODAPÉ */}
+      <footer>
+
+      </footer>
     </>
   )
 }
