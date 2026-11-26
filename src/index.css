@@ -1,14 +1,11 @@
 @import "tailwindcss";
 
-* {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-}
-
-body {
-    color: #16110e;
-    background-color: #fff8ee;
+@layer base {
+    * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
 }
 
 @theme {
@@ -16,5 +13,17 @@ body {
     --color-ghibli-peach: #f3c6a5;
     --color-ghibli-terracotta: #b85c3b;
     --color-ghibli-brown: #4a342b;
-    --color-ghibli-sage:#899779;
+    --color-ghibli-sage: #899779;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

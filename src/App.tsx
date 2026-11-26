@@ -4,7 +4,8 @@ import { type Film } from "./types/Film";
 function App() {
   const [hasLoaded, setHasLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
-
+  const [currentPage, setCurrentPage] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
   const [filmList, setFilmList] = useState<Film[]>([]);
 
   useEffect(() => {
@@ -19,9 +20,10 @@ function App() {
         const films: Film[] = await response.json();
         const sortedFilms = [...films]
           .sort((a, b) => a.title.localeCompare(b.title))
-          .slice(0, 12);
+          .slice(currentPage * 12, currentPage * 12 + 12);
 
         setFilmList(sortedFilms);
+        setTotalPages(Math.ceil(films.length / 12));
       } catch (error) {
         console.error(error);
         setHasError(true);
@@ -40,7 +42,7 @@ function App() {
         Filmes do Ghibli
       </header>
 
-      <main className="min-w-full min-h-[80vh] flex">
+      <main className="min-h-[80vh] flex bg-ghibli-cream">
         {hasError ? (
           //mensagem de erro
           <div className="relative top-12 flex justify-center w-full h-10 text-2xl text-ghibli-brown font-semibold">
@@ -48,19 +50,24 @@ function App() {
           </div>
         ) : hasLoaded ? (
           //PÁGINA CARREGADA COM SUCESSO
-          filmList.map((film) => (
-            <article 
-              key={film.id}
-            >
-              <img src={film.movie_banner} alt={film.title} />
-              <h2>{film.title}</h2>
-              <p>{film.release_date}</p>
-              <p>{film.rt_score}</p>
-              <a href="">
-                <p>Ver mais...</p>
-              </a>
-            </article>
-          ))
+          <section className="grid w-full grid-cols-2 gap-4 p-4 md:grid-cols-3 lg:grid-cols-4">
+            {
+              filmList.map((film) => (
+                <article
+                  key={film.id}
+                  className="bg-ghibli-cream hover:bg-ghibli-peach hover:scale-105 transition-transform duration-300 p-4 rounded-4xl animate-[card-enter_600ms_ease-out_both]"
+                >
+                  <img src={film.movie_banner} alt={film.title} className="rounded-2xl"/>
+                  <h2>{film.title}</h2>
+                  <p>{film.release_date}</p>
+                  <p>{film.rt_score}</p>
+                  <a href="">
+                    <p>Ver mais...</p>
+                  </a>
+                </article>
+              ))
+            }
+          </section>
         ) : (
           //mensagem de carregamento
           <div className="relative top-12 flex justify-center w-full h-10 text-2xl text-ghibli-brown font-semibold">
