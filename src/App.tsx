@@ -36,18 +36,22 @@ function App() {
   return (
     <>
       {/* CABEÇALHO */}
-      <header className="">
-        API de Exibição de Filmes do Ghibli
+      <header className="bg-ghibli-brown text-ghibli-cream min-w-full min-h-[10vh] text-5xl font-bold flex items-center justify-center">
+        Filmes do Ghibli
       </header>
 
-      <main>
+      <main className="min-w-full min-h-[80vh] flex">
         {hasError ? (
           //mensagem de erro
-          <h2>Erro ao carregar os filmes</h2>
+          <div className="relative top-12 flex justify-center w-full h-10 text-2xl text-ghibli-brown font-semibold">
+            <p>Erro ao carregar os filmes</p>
+          </div>
         ) : hasLoaded ? (
           //PÁGINA CARREGADA COM SUCESSO
           filmList.map((film) => (
-            <article key={film.id}>
+            <article 
+              key={film.id}
+            >
               <img src={film.movie_banner} alt={film.title} />
               <h2>{film.title}</h2>
               <p>{film.release_date}</p>
@@ -59,13 +63,15 @@ function App() {
           ))
         ) : (
           //mensagem de carregamento
-          <h2>Carregando...</h2>
+          <div className="relative top-12 flex justify-center w-full h-10 text-2xl text-ghibli-brown font-semibold">
+            <p>Carregando filmes...</p>
+          </div>
         )}
       </main>
 
       {/* RODAPÉ */}
-      <footer>
-
+      <footer className="min-w-full min-h-[10vh] bg-ghibli-terracotta text-ghibli-cream">
+        {/* TODO: adicionar botoes de pular pagina quando implementar o router */}
       </footer>
     </>
   )

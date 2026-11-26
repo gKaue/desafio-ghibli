@@ -5,3 +5,16 @@
     margin: 0;
     box-sizing: border-box;
 }
+
+body {
+    color: #16110e;
+    background-color: #fff8ee;
+}
+
+@theme {
+    --color-ghibli-cream: #fff8ee;
+    --color-ghibli-peach: #f3c6a5;
+    --color-ghibli-terracotta: #b85c3b;
+    --color-ghibli-brown: #4a342b;
+    --color-ghibli-sage:#899779;
+}
