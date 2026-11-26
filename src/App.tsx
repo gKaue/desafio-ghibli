@@ -18,8 +18,8 @@ function App() {
 
         const films: Film[] = await response.json();
         const sortedFilms = [...films]
-          .sort((a,b)=>a.title.localeCompare(b.title))
-          .slice(0,10);
+          .sort((a, b) => a.title.localeCompare(b.title))
+          .slice(0, 12);
 
         setFilmList(sortedFilms);
       } catch (error) {
