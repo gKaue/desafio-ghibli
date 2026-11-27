@@ -18,12 +18,10 @@ function App() {
         }
 
         const films: Film[] = await response.json();
-        const sortedFilms = [...films]
-          .sort((a, b) => a.title.localeCompare(b.title))
-          .slice(currentPage * 12, currentPage * 12 + 12);
+        const sortedFilms = [...films].sort((a, b) => a.title.localeCompare(b.title))
 
         setFilmList(sortedFilms);
-        setTotalPages(Math.ceil(films.length / 12));
+        setTotalPages(Math.ceil(films.length / 8));
       } catch (error) {
         console.error(error);
         setHasError(true);
@@ -34,6 +32,9 @@ function App() {
 
     filmFetch();
   }, []);
+
+  const filmStartIndex = currentPage * 8;
+  const visibleFilms = filmList.slice(filmStartIndex, filmStartIndex + 8);
 
   return (
     <>
@@ -52,12 +53,12 @@ function App() {
           //PÁGINA CARREGADA COM SUCESSO
           <section className="grid w-full grid-cols-2 gap-4 p-4 md:grid-cols-3 lg:grid-cols-4">
             {
-              filmList.map((film) => (
+              visibleFilms.map((film) => (
                 <article
                   key={film.id}
-                  className="bg-ghibli-cream hover:bg-ghibli-peach hover:scale-105 transition-transform duration-300 p-4 rounded-4xl animate-[card-enter_600ms_ease-out_both] flex flex-col items-center gap-1"
+                  className="bg-ghibli-cream hover:bg-ghibli-peach hover:scale-105 transition-transform duration-300 p-4 rounded-4xl animate-[card-enter_600ms_ease-out_both] flex flex-col items-center gap-1 hover:cursor-pointer"
                 >
-                  <img src={film.movie_banner} alt={film.title} className="rounded-2xl gap-4"/>
+                  <img src={film.movie_banner} alt={film.title} className="rounded-2xl gap-4" />
                   <div className="flex justify-center items-center">
                     <h2 className="text-xl font-bold text-ghibli-terracotta justify-center text-center flex">
                       {film.title}
@@ -86,10 +87,56 @@ function App() {
         )}
       </main>
 
-      {/* RODAPÉ */}
-      <footer className="min-w-full min-h-[10vh] bg-ghibli-terracotta text-ghibli-cream">
-        {/* TODO: adicionar botoes de pular pagina quando implementar o router */}
-      </footer>
+      {/* NAVEGAÇÃO */}
+      {hasLoaded && !hasError && totalPages > 1 && (
+        <nav
+          className="min-w-full min-h-[10vh] bg-ghibli-terracotta text-ghibli-cream col-span-full flex items-center justify-center gap-6 text-xl"
+          aria-label="Paginação dos filmes">
+          <button
+            type="button"
+            onClick={() => setCurrentPage(0)}
+            disabled={currentPage === 0}
+            className="hover:font-bold hover:cursor-pointer text-xl"
+            aria-label="Primeira Página"
+          >
+            &lt;&lt;
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCurrentPage((page) => page - 1)}
+            disabled={currentPage === 0}
+            className="hover:font-bold hover:cursor-pointer text-xl"
+            aria-label="Página Anterior"
+          >
+            &lt;
+          </button>
+
+          <span>
+            Página {currentPage + 1} de {totalPages}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => setCurrentPage((page) => page + 1)}
+            disabled={currentPage >= totalPages - 1}
+            className="hover:font-bold hover:cursor-pointer text-xl"
+            aria-label="Próxima Página"
+          >
+            &gt;
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCurrentPage(totalPages - 1)}
+            disabled={currentPage >= totalPages - 1}
+            className="hover:font-bold hover:cursor-pointer text-xl"
+            aria-label="Última Página"
+          >
+            &gt;&gt;
+          </button>
+        </nav>
+      )}
     </>
   )
 }
