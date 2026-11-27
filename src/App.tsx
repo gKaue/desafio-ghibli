@@ -55,15 +55,25 @@ function App() {
               filmList.map((film) => (
                 <article
                   key={film.id}
-                  className="bg-ghibli-cream hover:bg-ghibli-peach hover:scale-105 transition-transform duration-300 p-4 rounded-4xl animate-[card-enter_600ms_ease-out_both]"
+                  className="bg-ghibli-cream hover:bg-ghibli-peach hover:scale-105 transition-transform duration-300 p-4 rounded-4xl animate-[card-enter_600ms_ease-out_both] flex flex-col items-center gap-1"
                 >
-                  <img src={film.movie_banner} alt={film.title} className="rounded-2xl"/>
-                  <h2>{film.title}</h2>
-                  <p>{film.release_date}</p>
-                  <p>{film.rt_score}</p>
-                  <a href="">
-                    <p>Ver mais...</p>
-                  </a>
+                  <img src={film.movie_banner} alt={film.title} className="rounded-2xl gap-4"/>
+                  <div className="flex justify-center items-center">
+                    <h2 className="text-xl font-bold text-ghibli-terracotta justify-center text-center flex">
+                      {film.title}
+                    </h2>
+                    <p className="pl-2 text-center justify-center text-ghibli-fading flex">
+                      ({film.release_date})
+                    </p>
+                  </div>
+                  <div className="flex gap-10">
+                    <p className="text-center justify-center text-ghibli-brown items-center flex text-lg font-semibold">
+                      {film.rt_score}/100 ★
+                    </p>
+                    <button className="text-center justify-center bg-ghibli-terracotta rounded-xl h-10 flex items-center w-25 opacity-90 hover:opacity-100 text-ghibli-cream font-semibold">
+                      Ver mais...
+                    </button>
+                  </div>
                 </article>
               ))
             }
