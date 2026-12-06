@@ -4,7 +4,7 @@ import { type Film } from "../types/Film";
 
 function Details() {
     const { id } = useParams<{ id: string }>();
-    const [film, setFilm] = useState<Film[] | null>(null);
+    const [film, setFilm] = useState<Film | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
